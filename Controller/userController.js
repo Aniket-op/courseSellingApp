@@ -43,7 +43,7 @@ const userController = {
             const result = userObject.safeParse({ email, password });
             if (!result.success)
                 return res.status(400).json({
-                    errors: result.error.errors
+                    errors: result.error.message
                 });
             const userExists = await User.findOne({ email });
             if (userExists) return res.send({ status: "user Exist" });

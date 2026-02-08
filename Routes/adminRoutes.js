@@ -1,5 +1,6 @@
 const express = require("express");
 const adminRoutes = express.Router();
+const adminAuth = require("../Middleware/adminAuth.js");
 const {
   signIn,
   signUp,
@@ -10,8 +11,8 @@ const {
 
 adminRoutes.post("/signIn", signIn);
 adminRoutes.post("/signUp", signUp);
-adminRoutes.post("/addCourse", addCourse);
-adminRoutes.delete("/course/:courseId", deleteCourse);
-adminRoutes.patch("/course/:courseId", updateCourse);
+adminRoutes.post("/addCourse", adminAuth, addCourse);
+adminRoutes.delete("/course/:courseId", adminAuth, deleteCourse);
+adminRoutes.patch("/course/:courseId", adminAuth, updateCourse);
 
-module.exports = adminRotues;
+module.exports = adminRoutes;
