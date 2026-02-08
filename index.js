@@ -1,13 +1,19 @@
 const express = require('express');
 const cors = require('cors');
 const userRoute = require('./Routes/usersRoutes');
+const mongoose = require('mongoose');
+const log = require('./Middleware/logs');
 require('dotenv').config();
+const app = express();
+mongoose.connect(process.env.mongooseURI).then(() => { console.log("connected to DB") })
+
 app.use(cors());
 app.use(express.json());
-
-
+app.use(log);
+app.get('/check',(req,res)=>{
+    res.send({status:'working'});
+})
 app.use(userRoute);
 
 
-const app = express();
 app.listen(3000);
