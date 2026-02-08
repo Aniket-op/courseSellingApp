@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const userRoute = require('./Routes/usersRoutes');
+const adminRoutes = require('./Routes/adminRoutes');
 const mongoose = require('mongoose');
 const log = require('./Middleware/logs');
 require('dotenv').config();
@@ -14,6 +15,6 @@ app.get('/check',(req,res)=>{
     res.send({status:'working'});
 })
 app.use(userRoute);
-
+app.use('/admin',adminRoutes);
 
 app.listen(3000);
